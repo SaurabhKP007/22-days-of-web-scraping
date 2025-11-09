@@ -1,0 +1,82 @@
+Welcome to Day 2 – Python Data Types & Variables
+Theme: Build your foundation, one concept at a time.
+
+🧠 Concept Focus
+🔹 1. Variables
+
+A variable stores data in memory so you can reuse or change it later.
+
+name = "Saurabh"
+age = 22
+pi = 3.14159
+
+
+✅ Rules:
+
+Must start with a letter or _
+
+Case-sensitive
+
+Use descriptive names (user_name, not x)
+
+🔹 2. Data Types
+
+Python assigns a type automatically.
+
+Type	         Example	                     Description
+int	             10	                         Whole number
+float	          3.14	                       Decimal number
+str   	       "Hello"	                     Text (string)
+bool	       True / False	                   Logic values
+list	        [1,2,3]	                       Ordered, changeable collection
+tuple	        (1,2,3)	                       Ordered, unchangeable
+dict	    {"name": "Saurabh", "age":22}      Key-value pairs
+set	            {1,2,3}	                     Unique unordered items
+
+🔹 3. Type Checking & Conversion
+x = "100"
+print(type(x))         # <class 'str'>
+y = int(x)
+print(type(y))         # <class 'int'>
+
+⚙️ Mini-Project: Student Info & Marks Analyzer
+🎯 Goal
+
+Practice variables, data types, and user input.
+
+🧩 Code Example
+print("🎓 Student Info & Marks Analyzer 🎓")
+
+# Step 1: Take user input
+name = input("Enter student name: ")
+age = int(input("Enter age: "))
+marks = []
+
+# Step 2: Collect marks for 3 subjects
+for i in range(3):
+    score = float(input(f"Enter marks for subject {i+1}: "))
+    marks.append(score)
+
+# Step 3: Process data
+average = sum(marks) / len(marks)
+grade = "A" if average >= 80 else "B" if average >= 60 else "C"
+
+# Step 4: Output summary
+print("\n📄 Student Report Card")
+print(f"Name: {name}")
+print(f"Age: {age}")
+print(f"Marks: {marks}")
+print(f"Average: {average:.2f}")
+print(f"Grade: {grade}")
+
+🧩 What You’ll Learn
+
+Using variables for user input
+
+Working with lists and arithmetic
+
+Formatting outputs with f-strings
+
+Conditional logic
+
+💾 Save this as student_analyzer.py
