@@ -1,0 +1,143 @@
+🧠 Day 3 Learning Summary: File Handling + Data Storage
+🎯 Main Concept:
+
+Learn how to read, write, and manage data files in Python — especially .txt, .csv, and .json formats.
+
+This is the foundation for scraping, because when you collect data from websites, you must store it properly.
+
+⚙️ What You Practiced
+✅ 1. Reading Files
+
+You learned how to open and read files using Python:
+
+with open("notes.txt", "r") as file:
+    data = file.read()
+    print(data)
+
+
+👉 Reads content safely and closes the file automatically.
+
+✅ 2. Writing Files
+
+You practiced saving data (logs, scraped data, notes) into files:
+
+with open("output.txt", "w") as file:
+    file.write("Learning Python file handling on Day 3!")
+
+
+👉 This skill helps you save scraped data or daily logs in your own apps.
+
+✅ 3. Working with CSV Files
+
+CSV = “Comma-Separated Values” — used for datasets, Excel files, etc.
+
+import csv
+
+data = [
+    ["Name", "Expense"],
+    ["Saurabh", 100],
+    ["Ankit", 250],
+]
+
+with open("expenses.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerows(data)
+
+
+👉 You created structured data — the same format used in DatasetMart datasets.
+
+✅ 4. Reading CSV Files
+
+Later, you can read and analyze your own data:
+
+import pandas as pd
+
+df = pd.read_csv("expenses.csv")
+print(df)
+
+
+👉 This is your first data manipulation skill.
+
+✅ 5. JSON Files (for APIs & Web Data)
+
+JSON is how web data is structured — you’ll use this a lot in scraping.
+
+import json
+
+data = {"Name": "Saurabh", "Goal": "Learn Web Scraping"}
+with open("data.json", "w") as f:
+    json.dump(data, f)
+
+🧩 Mini Project — Expense Tracker (Day 3 Project)
+💡 Project Idea:
+
+A small command-line app that lets you record daily expenses and saves them in a CSV file.
+
+🧱 Project Flow
+
+Ask user for expense name and amount.
+
+Store it in a CSV file (expenses.csv).
+
+Automatically append each new entry.
+
+Show total spending after each input.
+
+💻 Example Code
+import csv
+
+# Ask user for details
+name = input("Enter expense name: ")
+amount = float(input("Enter expense amount: "))
+
+# Write to CSV file
+with open("expenses.csv", "a", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow([name, amount])
+
+print(f"✅ Added {name} - ₹{amount} to your expenses list.")
+
+
+✅ Output Example:
+
+Enter expense name: Coffee
+Enter expense amount: 80
+✅ Added Coffee - ₹80 to your expenses list.
+
+📊 Resulting CSV File
+Name,Expense
+Coffee,80
+Internet,500
+Snacks,120
+
+
+This is your first structured dataset — exactly how you’ll store scraped data later for DatasetMart.
+
+🧾 Your GitHub Commit Example
+
+When pushing your code, write a clear commit message like:
+
+Added Day 3 mini project — Expense Tracker using Python File Handling & CSV
+
+
+And your README (README.md) section can include:
+
+### 🗓️ Day 3 — Expense Tracker Project
+**Goal:** Learn Python file handling & data storage using CSV and JSON.
+
+**What I Learned:**
+- Read and write text files in Python
+- Store and manage data using CSV
+- Create small real-world automation for data tracking
+
+**Project Output:**
+A small script that saves daily expenses into a CSV file.
+
+📁 File: `day3_expense_tracker.py`
+
+🧠 Why This Day Is Important
+Skill	Why It Matters
+File Handling	Every scraping project needs storage
+CSV & JSON	Standard data formats for AI & web APIs
+Automation	Builds logic for real-world tasks
+Data Ownership	First dataset = foundation for DatasetMart
