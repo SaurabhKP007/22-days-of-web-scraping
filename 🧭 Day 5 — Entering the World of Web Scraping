@@ -1,0 +1,54 @@
+🧭 Day 5 — Entering the World of Web Scraping
+🧠 1. What You Learned Today
+
+You took your first step into web scraping — the art of extracting structured data from websites automatically using Python.
+
+You learned to use:
+
+requests → to fetch website HTML content
+
+BeautifulSoup4 → to parse and extract information from HTML
+
+find() / find_all() → to target tags like <h1>, <div>, <span>
+
+text and get() → to pull actual readable data
+
+📘 Example Code:
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://quotes.toscrape.com"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+
+quotes = soup.find_all("span", class_="text")
+
+for i, quote in enumerate(quotes, start=1):
+    print(f"{i}. {quote.text}")
+
+
+💡 Output:
+
+1. “The world as we have created it is a process of our thinking...”
+2. “It is our choices, Harry, that show what we truly are...”
+
+⚙️ 2. Key Concepts You Mastered
+Concept	Description	Example
+HTML Parsing	Extracting specific tags	<div>, <p>, <a>
+Inspect Element	Finding tag names and classes	Right-click → Inspect
+Scraping Logic	Looping over page elements	find_all()
+Data Cleaning	Removing symbols or quotes	.replace('"', '')
+Saving Data	Exporting to CSV	pandas.DataFrame.to_csv()
+💾 3. Your Mini Project — “Quote Scraper”
+
+A Python script that collects motivational quotes from a website and saves them into a CSV file.
+
+Tech Used: requests, BeautifulSoup, pandas
+
+Output: quotes.csv
+
+Quote	Author
+"Be yourself; everyone else is already taken."	Oscar Wilde
+"The truth is rarely pure and never simple."	Oscar Wilde
+
+✅ This is your first real dataset — which can go directly into your DatasetMart seed library.
