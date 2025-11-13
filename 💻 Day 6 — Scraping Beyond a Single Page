@@ -1,0 +1,53 @@
+💻 Day 6 — Scraping Beyond a Single Page
+🧠 1. What You Learned Today
+
+So far, you scraped one web page — but real data often spans multiple pages (like news, products, or job listings).
+
+Today, you learned to:
+
+Handle pagination (next page URLs)
+
+Loop through multiple pages automatically
+
+Save combined results into a single dataset (CSV/JSON)
+
+Use try-except blocks to handle missing elements safely
+
+⚙️ 2. Key Python Concepts You Practiced
+Concept	Description	Example
+Pagination	Navigating “Next Page” URLs	page=1,2,3... in URL
+Dynamic URLs	Generate multiple page links	for page in range(1,6)
+Error Handling	Handle pages with missing data	try/except
+Data Export	Save results using pandas	.to_csv('data.csv')
+🧩 3. Example Project — Multi-Page Quote Scraper
+📘 Code:
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+all_quotes = []
+
+for page in range(1, 6):
+    url = f"https://quotes.toscrape.com/page/{page}/"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    quotes = soup.find_all("div", class_="quote")
+    if not quotes:
+        break  # stop if no more pages
+
+    for quote in quotes:
+        text = quote.find("span", class_="text").text
+        author = quote.find("small", class_="author").text
+        all_quotes.append({"quote": text, "author": author})
+
+df = pd.DataFrame(all_quotes)
+df.to_csv("multi_page_quotes.csv", index=False)
+print("✅ Scraping complete! Data saved as multi_page_quotes.csv")
+
+💡 4. What You Built
+
+✅ Scraped 5 pages of quotes (or products/news)
+✅ Combined all results into one dataset
+✅ Saved structured data (quote, author)
+✅ Practiced “pagination logic” — essential for e-commerce or job data scraping
